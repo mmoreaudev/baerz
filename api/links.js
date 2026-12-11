@@ -2,7 +2,8 @@ import { readLinks, writeLinks, validateLinks, isAuthed, readJson, send } from '
 
 export default async function handler(req, res) {
   try {
-    if (req.method === 'GET') return send(res, 200, { links: await readLinks() });
+    // Cache CDN court : moins d'appels de fonction, une modif admin apparaît en ~10 s.
+    if (req.method === 'GET') return send(res, 200, { links: await readLinks() }, { 'Cache-Control': 'public, max-age=0, s-maxage=10, stale-while-revalidate=60' });
 
     if (req.method === 'PUT') {
       if (!isAuthed(req)) return send(res, 401, { error: 'Non autorisé.' });
