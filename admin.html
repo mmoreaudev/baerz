@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bærzº · admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#040506">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bk:#040506;--ln:#2a3236;--pt2:#6fa9b2;--wh:#e8eef0;--dim:#7c878b;--mu:#4c5559;--red:#d0606c}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 0%,#14202399,#0000 60%),var(--bk);color:var(--wh);font:13px/1.5 "JetBrains Mono",monospace;display:grid;place-items:center;padding:28px 16px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#00000030 2px 3px)}
+.card{width:min(560px,100%);border:1px solid transparent;border-radius:3px;
+background:linear-gradient(180deg,#121719,#06080a) padding-box,linear-gradient(150deg,#ffffff55,#ffffff0a 30%,#ffffff05 65%,#6fa9b255) border-box;box-shadow:0 40px 90px #000c;padding:26px 24px}
+h1{margin:0;text-align:center;font:700 54px/1.1 "UnifrakturCook",serif;background:linear-gradient(180deg,#fff,#9aa6ab 40%,#f2f6f7 52%,#4b575c 72%,#c7d0d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;font-size:11px;letter-spacing:2.5px;color:var(--dim);margin:2px 0 22px}
+label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px;letter-spacing:1px}
+input,select,button{font:inherit;font-size:16px;color:var(--wh);background:#090b0c;border:1px solid var(--ln);border-radius:2px;min-height:44px;padding:8px 10px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--pt2);outline-offset:1px}
+button{cursor:pointer;font-size:13px;letter-spacing:1px;transition:.2s}
+button:hover{border-color:var(--pt2)}
+.primary{background:#e8eef0;color:#050607;border-color:#e8eef0;font-weight:600}
+.primary:hover{background:#fff}
+.row-login{display:flex;gap:8px}.row-login input{flex:1}
+.list{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.item{display:grid;grid-template-columns:44px 140px minmax(0,1fr) auto;gap:6px;align-items:center}
+.ico{display:grid;place-items:center;height:44px;border:1px solid var(--ln);color:#cfd7da}
+.ico svg{width:18px;height:18px;fill:currentColor}
+.acts{display:flex;gap:4px}
+.acts button{width:44px;padding:0}
+.acts .del:hover{border-color:var(--red);color:var(--red)}
+.bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid #ffffff12}
+.msg{min-height:20px;margin-top:12px;font-size:12px;color:var(--dim)}
+.msg.ok{color:var(--pt2)}.msg.err{color:var(--red)}
+.empty{color:var(--mu);font-size:12px;text-align:center;padding:12px;border:1px dashed var(--ln)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px;color:var(--dim)}
+.top a{color:var(--dim)}
+.link{background:none;border:0;min-height:0;padding:0;color:var(--dim);text-decoration:underline;font-size:11px}
+[hidden]{display:none!important}
+@media(max-width:560px){.item{grid-template-columns:44px minmax(0,1fr) auto}.item input{grid-column:1/-1;order:3}}
+</style></head><body>
+<main class="card">
+<h1>Bærzº</h1>
+<div class="sub">⋆˚ admin · liens ˚⋆</div>
+
+<form id="login">
+<label for="pw">mot de passe</label>
+<div class="row-login"><input id="pw" type="password" autocomplete="current-password" required><button class="primary" type="submit">Entrer</button></div>
+</form>
+
+<section id="editor" hidden>
+<div class="top"><a href="/" target="_blank" rel="noopener">voir le site ↗</a><button class="link" id="logout" type="button">Se déconnecter</button></div>
+<ul class="list" id="list"></ul>
+<div class="bar">
+<button id="add" type="button">+ Ajouter un lien</button>
+<button class="primary" id="save" type="button">Enregistrer</button>
+</div>
+</section>
+<div class="msg" id="msg" role="status"></div>
+</main>
+<script src="icons.js"></script>
+<script src="admin.js"></script>
+</body></html>
